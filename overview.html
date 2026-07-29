@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>总览 · 聊天分析</title><style>
+
+:root{--bg:#f7f5f1;--card:#fff;--t:#3d2c2c;--s:#9a8a82}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+.ct{max-width:960px;margin:0 auto;padding:0 20px}
+.hd{text-align:center;padding:40px 20px 24px}
+.hd h1{font-size:26px;font-weight:700;background:linear-gradient(135deg,#d4859b,#c97d8e,#b870c0,#d4859b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px}
+.hd .sub{font-size:13px;color:var(--s);margin-top:6px;letter-spacing:2px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 2px 16px rgba(0,0,0,0.04);margin-bottom:20px;border:1px solid rgba(0,0,0,0.04)}
+.ctt{font-size:15px;font-weight:600;margin-bottom:16px;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.ctt::before{content:'';width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,#e8a0b4,#b870c0)}
+.ft{text-align:center;padding:30px;color:var(--s);font-size:12px;letter-spacing:2px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#d4859b;text-decoration:none;font-size:13px;margin-bottom:12px;transition:.2s}
+.back:hover{opacity:.6}
+.fx{display:flex;gap:20px;flex-wrap:wrap}.fx>*{flex:1;min-width:280px}
+
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:20px}
+.sc{border-radius:14px;padding:18px 12px;text-align:center;transition:.2s}
+.sc:nth-child(1){background:linear-gradient(135deg,#fff0f3,#ffe8ee)}.sc:nth-child(2){background:linear-gradient(135deg,#f0f0ff,#e8e8ff)}.sc:nth-child(3){background:linear-gradient(135deg,#f0fff5,#e8ffe8)}.sc:nth-child(4){background:linear-gradient(135deg,#fff8f0,#ffe8d8)}.sc:nth-child(5){background:linear-gradient(135deg,#f0f8ff,#e0e8ff)}.sc:nth-child(6){background:linear-gradient(135deg,#fff5f5,#ffe8e8)}.sc:nth-child(7){background:linear-gradient(135deg,#f5f0ff,#ede0ff)}.sc:nth-child(8){background:linear-gradient(135deg,#f5fff5,#e0ffe0)}
+.sc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,0.05)}
+.si{font-size:26px;margin-bottom:6px}.sn{font-size:20px;font-weight:700;color:#3d2c2c}.sl{font-size:11px;color:#9a8a82;margin-top:4px;letter-spacing:1px}
+.bw{margin:18px 0}.bl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;color:var(--s)}
+.bt{height:36px;border-radius:18px;overflow:hidden;display:flex}
+.bm{background:linear-gradient(90deg,#e8a0b4,#d4859b);transition:width 1s ease;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:600;min-width:60px}
+.bh{background:linear-gradient(90deg,#f5ccd5,#eebbc5);transition:width 1s ease;display:flex;align-items:center;justify-content:center;color:#3d2c2c;font-size:14px;font-weight:600;min-width:60px}
+.ti{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px}
+.tc{flex:1;min-width:100px;padding:14px;border-radius:12px;text-align:center}
+.tc:nth-child(1){background:linear-gradient(135deg,#fff0f3,#ffe0e8)}.tc:nth-child(2){background:linear-gradient(135deg,#f0f0ff,#e0e0ff)}.tc:nth-child(3){background:linear-gradient(135deg,#f0fff5,#e0ffe0)}.tc:nth-child(4){background:linear-gradient(135deg,#fff8f0,#ffe8d8)}
+.tv{font-size:18px;font-weight:700;color:#3d2c2c}.tl{font-size:11px;color:var(--s);margin-top:4px}
+</style></head><body><div class="ct">
+<a href="index.html" class="back">← 返回导航</a>
+<header class="hd"><h1>📊 聊天数据总览</h1><p class="sub">纯文本消息统计 · 共 13,763 条</p></header>
+<div class="sg"><div class="sc"><div class="si">💬</div><div class="sn">13,763</div><div class="sl">消息总数</div></div><div class="sc"><div class="si">📅</div><div class="sn">32 天</div><div class="sl">跨越天数</div></div><div class="sc"><div class="si">📊</div><div class="sn">430.1 条</div><div class="sl">日均消息</div></div><div class="sc"><div class="si">🔥</div><div class="sn">23 天</div><div class="sl">最长连续</div></div><div class="sc"><div class="si">👤</div><div class="sn">7,276 · 6.9字/条</div><div class="sl">我说</div></div><div class="sc"><div class="si">👧</div><div class="sn">6,487 · 7.1字/条</div><div class="sl">她说</div></div><div class="sc"><div class="si">✍️</div><div class="sn">50,148</div><div class="sl">我总字数</div></div><div class="sc"><div class="si">✍️</div><div class="sn">45,952</div><div class="sl">她总字数</div></div></div>
+<div class="card"><div class="ctt"><span>对话占比</span></div>
+<div class="bw"><div class="bl"><span>💙 我 · 7,276 条</span><span>53%</span></div><div class="bt"><div class="bm" style="width:53%">我 53%</div></div></div>
+<div class="bw"><div class="bl"><span>💗 她 · 6,487 条</span><span>47%</span></div><div class="bt"><div class="bh" style="width:47%">她 47%</div></div></div>
+</div>
+<div class="card"><div class="ctt"><span>时间信息</span></div>
+<div class="ti"><div class="tc"><div class="tv">2026-06-27</div><div class="tl">首次消息</div></div>
+<div class="tc"><div class="tv">2026-07-29</div><div class="tl">最近消息</div></div>
+<div class="tc"><div class="tv">50,148</div><div class="tl">我 · 总字数</div></div>
+<div class="tc"><div class="tv">45,952</div><div class="tl">她 · 总字数</div></div></div></div>
+<div class="ft">💗 与雪儿的点点滴滴</div>
+</div></body></html>

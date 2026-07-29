@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>聊天分析 · 与雪儿</title><style>
+:root{--bg:#f7f5f1;--card:#fff;--t:#3d2c2c;--s:#9a8a82}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--t);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+@keyframes fu{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.w{text-align:center;max-width:520px;width:100%}
+.hero{margin-bottom:32px;animation:fu .6s ease}
+.hi{font-size:48px;display:block;animation:hb 2.5s ease-in-out infinite;margin-bottom:12px}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:4px;background:linear-gradient(135deg,#d4859b,#c97d8e,#b870c0,#d4859b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+.hero .sub{font-size:12px;color:var(--s);letter-spacing:3px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c{background:var(--card);border-radius:18px;padding:24px 16px;text-decoration:none;color:var(--t);box-shadow:0 2px 12px rgba(0,0,0,0.03);transition:all .3s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fu .6s ease both;border:1px solid rgba(0,0,0,0.04)}
+.c:nth-child(1){animation-delay:.1s;border-top:3px solid #e8a0b4}.c:nth-child(2){animation-delay:.15s;border-top:3px solid #60b0d0}.c:nth-child(3){animation-delay:.2s;border-top:3px solid #b870c0}.c:nth-child(4){animation-delay:.25s;border-top:3px solid #f0a060}
+.c:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+.ci{font-size:28px}.ct{font-size:14px;font-weight:600;letter-spacing:2px;color:#5a4040}.cd{font-size:10px;color:var(--s);letter-spacing:1px;line-height:1.5}
+.chat-bar{display:block;margin:16px auto 0;background:linear-gradient(135deg,#fff9fb,#fef0f3);border:1px solid rgba(232,160,180,0.25);border-radius:18px;padding:18px 20px;text-decoration:none;color:var(--t);box-shadow:0 2px 12px rgba(0,0,0,0.03);transition:all .3s cubic-bezier(.34,1.56,.64,1);animation:fu .6s ease .3s both;display:flex;align-items:center;justify-content:center;gap:14px;max-width:340px}
+.chat-bar:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 24px rgba(232,160,180,0.12);border-color:rgba(232,160,180,0.4)}
+.chat-bar .ci{font-size:30px}.chat-bar .ct{font-size:14px;font-weight:600;letter-spacing:2px;color:#d4859b}
+.ft{margin-top:20px;color:var(--s);font-size:11px;letter-spacing:2px;animation:fu .6s ease .35s both}
+</style></head><body><div class="w">
+<div class="hero"><span class="hi">💗</span><h1>我们的聊天记录</h1><p class="sub">与雪儿的数据分析报告</p></div>
+<div class="nav">
+<a href="overview.html" class="c"><span class="ci">📊</span><span class="ct">数据总览</span><span class="cd">消息概况 · 双方占比 · 时间跨度</span></a>
+<a href="wordcloud.html" class="c"><span class="ci">🌸</span><span class="ct">聊天词云</span><span class="cd">高频词汇 · 我们最爱说的话</span></a>
+<a href="heatmap.html" class="c"><span class="ci">⏰</span><span class="ct">时间热力</span><span class="cd">活跃时段分布 · 消息日历</span></a>
+<a href="types.html" class="c"><span class="ci">📈</span><span class="ct">消息类型</span><span class="cd">类型构成 · 时段分布 · 星期规律</span></a>
+</div>
+<a href="chat.html" class="chat-bar"><span class="ci">💬</span><span><span class="ct">聊天记录</span><span class="cd" style="display:block;color:#9a8a82;font-size:10px;letter-spacing:1px;margin-top:2px">完整对话 · 左右气泡 · 情侣头像</span></span></a>
+<div class="ft">💗 谢谢你陪我走过每一天</div>
+</div></body></html>

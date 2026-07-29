@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>词云 · 聊天分析</title><style>
+
+:root{--bg:#f7f5f1;--card:#fff;--t:#3d2c2c;--s:#9a8a82}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+.ct{max-width:960px;margin:0 auto;padding:0 20px}
+.hd{text-align:center;padding:40px 20px 24px}
+.hd h1{font-size:26px;font-weight:700;background:linear-gradient(135deg,#d4859b,#c97d8e,#b870c0,#d4859b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:3px}
+.hd .sub{font-size:13px;color:var(--s);margin-top:6px;letter-spacing:2px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 2px 16px rgba(0,0,0,0.04);margin-bottom:20px;border:1px solid rgba(0,0,0,0.04)}
+.ctt{font-size:15px;font-weight:600;margin-bottom:16px;letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.ctt::before{content:'';width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,#e8a0b4,#b870c0)}
+.ft{text-align:center;padding:30px;color:var(--s);font-size:12px;letter-spacing:2px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#d4859b;text-decoration:none;font-size:13px;margin-bottom:12px;transition:.2s}
+.back:hover{opacity:.6}
+.fx{display:flex;gap:20px;flex-wrap:wrap}.fx>*{flex:1;min-width:280px}
+
+#wc{width:100%;height:600px;border-radius:16px;cursor:default;background:radial-gradient(ellipse at center,#fdf7f9 0%,#f7f5f1 70%)}
+#info{text-align:center;padding:6px 0;color:var(--s);font-size:12px;letter-spacing:1px;min-height:24px}
+</style></head><body><div class="ct">
+<a href="index.html" class="back">← 返回导航</a>
+<header class="hd"><h1>🌸 聊天词云</h1><p class="sub">心有灵犀 · 我们最常说的话</p></header>
+<div class="card" style="padding:0;overflow:hidden"><canvas id="wc"></canvas></div>
+<div id="info">鼠标悬停查看词汇</div>
+<div class="ft">💗 与雪儿的点点滴滴</div>
+</div>
+<script>
+(function(){var c=document.getElementById('wc'),ctx=c.getContext('2d'),W,H;
+var words=[{"w": "宝宝", "c": 140}, {"w": "晚安", "c": 78}, {"w": "亲亲", "c": 28}, {"w": "想你", "c": 24}, {"w": "小坏蛋", "c": 24}, {"w": "小傻瓜", "c": 24}, {"w": "睡吧", "c": 13}, {"w": "咱俩", "c": 11}, {"w": "好不好", "c": 10}, {"w": "好滴", "c": 9}, {"w": "不着急", "c": 8}, {"w": "怎么办", "c": 7}, {"w": "害羞", "c": 7}, {"w": "不得", "c": 7}, {"w": "挺好的", "c": 6}, {"w": "哪有啊", "c": 6}, {"w": "下雨了", "c": 6}, {"w": "等我", "c": 6}, {"w": "我也想你", "c": 6}, {"w": "我明白", "c": 5}, {"w": "我害怕", "c": 5}, {"w": "晚上", "c": 5}, {"w": "你睡吧", "c": 5}, {"w": "这么快", "c": 5}, {"w": "说实话", "c": 5}, {"w": "裂开", "c": 5}, {"w": "难过", "c": 5}, {"w": "宝贝", "c": 5}, {"w": "我也到家了", "c": 5}, {"w": "你知道吗", "c": 5}, {"w": "真的吗", "c": 5}, {"w": "你也是", "c": 5}, {"w": "你在干嘛啊", "c": 5}, {"w": "我的问题", "c": 5}, {"w": "我上车了", "c": 4}, {"w": "实话", "c": 4}, {"w": "不知道啊", "c": 4}, {"w": "有点", "c": 4}, {"w": "我听你的", "c": 4}, {"w": "溜达", "c": 4}, {"w": "对的", "c": 4}, {"w": "就行", "c": 4}, {"w": "我也发现了", "c": 4}, {"w": "别着急", "c": 4}, {"w": "那完了", "c": 4}, {"w": "我天", "c": 4}, {"w": "上车了", "c": 4}, {"w": "真是", "c": 4}, {"w": "那好吧", "c": 4}, {"w": "没事儿", "c": 4}, {"w": "不去了", "c": 4}, {"w": "我等你", "c": 4}, {"w": "包工头", "c": 4}, {"w": "不影响", "c": 4}, {"w": "行吗", "c": 4}, {"w": "我还有", "c": 4}, {"w": "我出发了", "c": 4}, {"w": "天啊", "c": 4}, {"w": "累不累", "c": 4}, {"w": "我是", "c": 4}];
+var maxC=Math.max.apply(null,words.map(function(w){return w.c;}));
+var minC=Math.min.apply(null,words.map(function(w){return w.c;}));
+var PAL=['#e8a0b4','#d4859b','#c97d8e','#b870c0','#d4958a','#e06070','#60b0d0','#e08090','#c0a0d0','#e090a0','#d0b0c0','#c080d0','#5098c0','#d0a060','#e8b0a0'];
+
+function resize(){var r=c.getBoundingClientRect();W=r.width;H=600;c.width=W*2;c.height=H*2;ctx.setTransform(2,0,0,2,0,0);}
+window.addEventListener('resize',function(){resize(); init();});
+
+var items=[],hovered=-1,t=0;
+function init(){
+    items=[];resize();
+    var cx=W/2,cy=H/2,maxR=Math.min(W,H)*0.42;
+    var placed=[];
+    words.forEach(function(w,i){var sz=16+(w.c/maxC)*48,rad=sz*1.5;
+        var a=Math.random()*Math.PI*2,r=maxR*0.15+Math.random()*(maxR-rad);
+        for(var attempt=0;attempt<200;attempt++){
+            a=(a+0.618033988749895*Math.PI*2)%(Math.PI*2);
+            r=maxR*0.08+(Math.random()*maxR*0.85);
+            var x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;
+            var overlap=false;
+            for(var p=0;p<placed.length;p++){
+                var dx=x-placed[p].x,dy=y-placed[p].y,dist=Math.sqrt(dx*dx+dy*dy);
+                if(dist<(rad+placed[p].rad)*0.75){overlap=true;break;}
+            }
+            if(!overlap){placed.push({x:x,y:y,rad:rad});break;}
+        }
+        if(placed.length>i){
+            var pp=placed[placed.length-1];
+            items.push({
+                word:w.w,count:w.c,x:pp.x,y:pp.y,rad:pp.rad,
+                size:sz,color:PAL[i%PAL.length],
+                vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,
+                ox:pp.x,oy:pp.y
+            });
+        }
+    });
+}
+
+init();
+
+c.addEventListener('mousemove',function(e){
+    var rect=c.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+    var found=-1;
+    for(var i=items.length-1;i>=0;i--){
+        var it=items[i],dx=mx-it.x,dy=my-it.y;
+        if(dx*dx+dy*dy<it.rad*it.rad){found=i;break;}
+    }
+    if(found!==hovered){
+        hovered=found;
+        document.getElementById('info').textContent=found>=0?items[found].word+' · '+items[found].count+'次':'鼠标悬停查看词汇';
+        c.style.cursor=found>=0?'pointer':'default';
+    }
+});
+
+function draw(){
+    t+=0.016;
+    ctx.clearRect(0,0,W,H);
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    for(var i=0;i<items.length;i++){
+        var it=items[i];
+        it.x+=it.vx;it.y+=it.vy;
+        var dx=it.x-it.ox,dy=it.y-it.oy,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist>30){it.vx-=dx*0.002;it.vy-=dy*0.002;}
+        it.x+=(Math.sin(t*0.7+i*1.3)*0.3)*0.4;
+        it.y+=(Math.cos(t*0.6+i*1.7)*0.3)*0.4;
+        var glow=i===hovered?20:0,scale=i===hovered?1.2:1;
+        if(i===hovered){
+            ctx.save();ctx.globalAlpha=0.3;ctx.font=scale*it.size+'px "PingFang SC","Hiragino Sans GB",sans-serif';
+            ctx.fillStyle=it.color;ctx.shadowColor=it.color;ctx.shadowBlur=glow;
+            ctx.fillText(it.word,it.x,it.y);
+            ctx.restore();
+        }
+        ctx.globalAlpha=i===hovered?0.5:(0.55+Math.sin(t*0.5+i)*0.2);
+        ctx.font=scale*it.size+'px "PingFang SC","Hiragino Sans GB",sans-serif';
+        ctx.fillStyle=it.color;if(i===hovered){ctx.shadowColor=it.color;ctx.shadowBlur=16;}
+        else{ctx.shadowBlur=0;}
+        ctx.fillText(it.word,it.x,it.y);
+    }
+    ctx.globalAlpha=1;ctx.shadowBlur=0;
+    requestAnimationFrame(draw);
+}
+resize();init();
+requestAnimationFrame(draw);
+})();
+</script></body></html>
